@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Run unit and integration tests
+        run: python tests/test_qd_place.py
+      - name: Run synthetic demo
+        run: python scripts/run_demo.py
+      - name: Run OpenROAD DEF export demo
+        run: python scripts/run_openroad_demo.py
+      - name: Dry-run OpenROAD ChiPBench evaluation script
+        run: |
+          bash scripts/eval_openroad_chipbench.sh \
+            --chipbench-root /tmp/chipbench \
+            --design-config flow/designs/nangate45/ariane133/config.mk \
+            --def-dir outputs/openroad_demo \
+            --tag ci_smoke \
+            --dry-run

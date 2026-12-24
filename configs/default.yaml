@@ -1,0 +1,14 @@
+# Default QD-Place hyperparameters (AAAI 2027)
+# Note: pure-Python exact EDT takes ~0.26 s/call at 224x224 (~4 min for 1000 calls);
+# use configs/demo.yaml (64x64) for fast local smoke runs.
+seed: 1
+budget: 1000
+warmup_size: 250
+batch_size: 50
+bins_x: 8
+bins_y: 8
+behavior_grid: [224, 224]
+clearance_fractions: [0.005, 0.01, 0.02, 0.04, 0.08]
+parent_top_fraction: 0.25   # Best-HPWL quartile (set null for uniform MAP-Elites / U-ME)
+output_k: 8
+kmeans_n_init: 50

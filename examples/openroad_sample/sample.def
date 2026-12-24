@@ -1,0 +1,41 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN openroad_demo ;
+UNITS DISTANCE MICRONS 1000 ;
+
+DIEAREA ( 0 0 ) ( 200000 200000 ) ;
+
+COMPONENTS 12 ;
+- u_sram_0 SRAM_WIDE + PLACED ( 0 0 ) N ;
+- u_sram_1 SRAM_WIDE + PLACED ( 35000 0 ) N ;
+- u_sram_2 SRAM_TALL + PLACED ( 70000 0 ) N ;
+- u_sram_3 SRAM_TALL + PLACED ( 95000 0 ) N ;
+- u_sram_4 SRAM_SMALL + PLACED ( 120000 0 ) N ;
+- u_sram_5 SRAM_SMALL + PLACED ( 145000 0 ) N ;
+- u_sram_6 SRAM_WIDE + PLACED ( 0 40000 ) N ;
+- u_sram_7 SRAM_WIDE + PLACED ( 35000 40000 ) N ;
+- u_sram_8 SRAM_TALL + PLACED ( 70000 40000 ) N ;
+- u_sram_9 SRAM_TALL + PLACED ( 95000 40000 ) N ;
+- u_sram_10 SRAM_SMALL + PLACED ( 120000 40000 ) N ;
+- u_sram_11 SRAM_SMALL + PLACED ( 145000 40000 ) N ;
+END COMPONENTS
+
+NETS 14 ;
+- net_c0_0 ( u_sram_0 P0 ) ( u_sram_1 P0 ) ;
+- net_c0_1 ( u_sram_1 P1 ) ( u_sram_2 P0 ) ;
+- net_c0_2 ( u_sram_2 P1 ) ( u_sram_3 P0 ) ;
+- net_c0_3 ( u_sram_0 P1 ) ( u_sram_3 P1 ) ;
+- net_c1_0 ( u_sram_4 P0 ) ( u_sram_5 P0 ) ;
+- net_c1_1 ( u_sram_5 P1 ) ( u_sram_6 P0 ) ;
+- net_c1_2 ( u_sram_6 P1 ) ( u_sram_7 P0 ) ;
+- net_c1_3 ( u_sram_4 P1 ) ( u_sram_7 P1 ) ;
+- net_c2_0 ( u_sram_8 P0 ) ( u_sram_9 P0 ) ;
+- net_c2_1 ( u_sram_9 P1 ) ( u_sram_10 P0 ) ;
+- net_c2_2 ( u_sram_10 P1 ) ( u_sram_11 P0 ) ;
+- net_c2_3 ( u_sram_8 P1 ) ( u_sram_11 P1 ) ;
+- net_x_0 ( u_sram_0 P2 ) ( u_sram_4 P2 ) ( u_sram_8 P2 ) ;
+- net_x_1 ( u_sram_3 P2 ) ( u_sram_7 P2 ) ( u_sram_11 P2 ) ;
+END NETS
+
+END DESIGN
